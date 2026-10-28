@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding the Health of Indian MSMEs</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background:#f5f7fb; color:#1f2d3d; margin:0; }
+    .page { max-width: 980px; margin: 24px auto; background:#fff; padding: 40px 48px; box-shadow: 0 8px 30px rgba(0,0,0,.08); border-radius: 10px; }
+    h1 { font-size: 2rem; color:#17365d; margin-bottom: 0.2rem; }
+    h2 { color:#2f75b5; margin-top: 2rem; border-bottom: 2px solid #e7edf6; padding-bottom: 6px; }
+    h3 { color:#008c95; margin-top: 1.3rem; }
+    p, li { line-height: 1.55; }
+    .subtitle { color:#5f6f86; margin-top:0; }
+    .callout { background:#eef5ff; border-left: 5px solid #2f75b5; padding:12px 14px; border-radius:4px; }
+    table { width:100%; border-collapse: collapse; margin: 14px 0; font-size: .95rem; }
+    th, td { border: 1px solid #dbe4f0; padding: 8px; vertical-align: top; }
+    th { background:#17365d; color:#fff; text-align:left; }
+    tr:nth-child(even) td { background:#f8fbff; }
+    code { background:#f1f4f9; padding:2px 5px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Understanding the Health of Indian MSMEs</h1>
+    <p class="subtitle"><strong>How I approached the analysis</strong></p>
+
+    <h2>1) What I am trying to understand</h2>
+    <p>The main question behind this study is simple: <strong>what makes one MSME healthier than another?</strong> I look at this from three angles: how easily a business can obtain finance, how well it is operating, and whether it is growing and keeping its customers.</p>
+    <p>I am not treating the overall score as the complete answer. The aim is also to understand <em>why</em> a business scores well or poorly, and what type of support may actually be useful.</p>
+    <div class="callout">The analysis therefore moves from measurement, to comparison, to business profiles, and finally to possible policy responses.</div>
+
+    <h2>2) Data used for the analysis</h2>
+    <p>The analysis uses responses from the MSME Financing and Performance Survey. After removing the blank response and cleaning the remaining data, the working sample contains <strong>56 respondents</strong>.</p>
+    <ul>
+      <li><strong>Access to finance:</strong> loan disbursal, SIDBI and bank access, TReDS, factoring, and supply-chain-finance awareness.</li>
+      <li><strong>Business performance:</strong> on-time delivery, revenue growth, customer satisfaction, recommendation, and repeat purchases.</li>
+      <li><strong>Business characteristics:</strong> industry, MSME category, and Indian region.</li>
+    </ul>
+
+    <h2>3) How I prepared the data</h2>
+    <p>Before calculating any score, I made sure that the responses were in a consistent form:</p>
+    <ol>
+      <li>I shortened the long survey questions into readable variable names.</li>
+      <li>I converted the rating answers into numbers.</li>
+      <li>I removed the completely blank response.</li>
+      <li>For a small number of remaining gaps, I used the median for ratings and the most common category for group variables.</li>
+      <li>I checked that the values stayed within the original survey scales: 1–5, except for recommendation, which uses 0–10.</li>
+      <li>I reset the row numbers so that the later clustering and modelling steps used the same observations.</li>
+    </ol>
+
+    <h2>4) Finance-access score</h2>
+    <p>I separated finance access into two parts because a bank loan and invoice financing are not the same kind of support.</p>
+    <p><strong>Traditional finance</strong> covers access to banks and SIDBI, together with the time taken for loan disbursal. <strong>Alternative finance</strong> covers TReDS, factoring, and awareness of supply-chain-finance programmes.</p>
+    <div class="callout">
+      Traditional Finance Score = average of the formal-credit indicators<br>
+      Alternative Finance Score = average of the TReDS, factoring, and SCF indicators<br>
+      Overall Finance Score = average of the two scores, reported on a 0–100 scale
+    </div>
+    <p>A higher score means that the business reports easier access, greater use, or greater awareness. The disbursal-time variable needs to be reverse-coded if a higher response means a longer waiting time.</p>
+
+    <h2>5) Performance score</h2>
+    <p>The performance score brings together three practical questions:</p>
+    <ul>
+      <li>Is the business delivering orders on time?</li>
+      <li>Is revenue growing as expected?</li>
+      <li>Are customers satisfied, willing to recommend the business, and likely to return?</li>
+    </ul>
+    <p>Because the questions use different scales, I first convert them to a common 0–1 scale. The notebook then calculates an average performance-based health score. For discussion, I would also show the operational, growth, and customer parts separately so that one strong area does not hide a weak one.</p>
+
+    <h2>6) Overall MSME health score</h2>
+    <p>The final score is intended to give a broad picture of each business. It combines:</p>
+    <ul>
+      <li><strong>Financial health:</strong> ability to access suitable finance.</li>
+      <li><strong>Operational health:</strong> ability to deliver reliably.</li>
+      <li><strong>Growth health:</strong> revenue growth and customer outcomes.</li>
+    </ul>
+    <div class="callout">
+      Overall Health Score = weighted financial health + weighted operational health + weighted growth health
+    </div>
+    <p>The equal-weight version is easy to explain and acts as the baseline. I also use the SEM results to create a second, SEM-weighted version. Comparing the two helps show whether the final ranking changes substantially depending on how the indicators are weighted.</p>
+
+    <h2>7) Comparing different groups of MSMEs</h2>
+    <p>I will compare the finance, performance, and overall health scores across:</p>
+    <ol>
+      <li>Industry type</li>
+      <li>MSME category</li>
+      <li>Region of India</li>
+    </ol>
+    <p>For each group, I would report the average score, the spread of scores, and the number of businesses in the group. The important point is not only to say which group has the highest average. I also want to identify whether a lower score comes mainly from finance access, delivery problems, or weak growth and customer outcomes.</p>
+
+    <h2>8) Business profiles instead of only rankings</h2>
+    <p>A ranking can tell us that one business is above another, but it does not explain the reason. To address this, I use K-means clustering on the finance and performance indicators. I compare solutions with between two and five clusters using the silhouette score; the current notebook uses three clusters as the working solution.</p>
+    <p>The final names will be based on the actual averages within each cluster. For example, possible profiles could be:</p>
+    <ul>
+      <li><strong>Finance-constrained but operationally capable</strong></li>
+      <li><strong>Operationally weak despite reasonable finance access</strong></li>
+      <li><strong>Broadly balanced and ready to grow</strong></li>
+    </ul>
+
+    <h2>9) Linking problems to possible policy responses</h2>
+    <p>The last step is to translate the findings into a practical matrix. The purpose is not to claim that one survey can prove an intervention works. Rather, it provides a clear way to decide what should be tried and how progress could be checked.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Health Problem</th>
+          <th>Possible response</th>
+          <th>Businesses to target</th>
+          <th>What to measure</th>
+          <th>Review period</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Low formal-credit access</td>
+          <td>Credit-readiness support and lender linkage</td>
+          <td>Businesses with low formal-finance access</td>
+          <td>Approval rate and disbursal time</td>
+          <td>Monthly, then quarterly</td>
+        </tr>
+        <tr>
+          <td>Low TReDS/factoring use</td>
+          <td>Awareness and onboarding support</td>
+          <td>Businesses with receivables pressure</td>
+          <td>Invoices financed and receivables days</td>
+          <td>Monthly</td>
+        </tr>
+        <tr>
+          <td>Weak delivery reliability</td>
+          <td>Production, inventory, and fulfilment support</td>
+          <td>Businesses with weak delivery outcomes</td>
+          <td>On-time delivery and cycle time</td>
+          <td>Monthly</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>10) Why I included SEM</h2>
+    <p>SEM helps me check whether the survey questions behave like measures of broader ideas such as formal credit, supply-chain finance, and business health. It also estimates the relationship between the financing factors and health.</p>
+    <p>In the notebook, I compare a single-financing-factor model with a two-factor model. The two-factor model is more meaningful for this study because formal credit and invoice/supply-chain finance represent different routes to funding. I use fit statistics such as CFI, TLI, RMSEA, factor loadings, and R² to judge how well the model represents the data.</p>
+    <p>Since the survey is cross-sectional and the sample is small, I will describe these paths as relationships or associations, not as proof that finance causes better business performance.</p>
+
+    <h2>11) How I would summarise the approach</h2>
+    <p>I started by cleaning the survey and putting all indicators on comparable scales. I then created separate measures for finance access and business performance, combined them into an overall health view, and used clustering to identify different types of MSMEs. Finally, I linked the main weaknesses to possible interventions and indicators that could be monitored over time.</p>
+    <p>The value of the approach is therefore not just a final ranking. It is a way of showing <em>where a business is struggling, what kind of business it resembles, and what support may be most relevant</em>.</p>
+  </div>
+</body>
+</html>
