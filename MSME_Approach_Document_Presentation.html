@@ -23,11 +23,11 @@
 <body>
   <div class="page">
     <h1>Understanding the Health of Indian MSMEs</h1>
-    <p class="subtitle"><strong>How I approached the analysis</strong></p>
+    <p class="subtitle"><strong>Approach</strong></p>
 
-    <h2>1) What I am trying to understand</h2>
-    <p>The main question behind this study is simple: <strong>what makes one MSME healthier than another?</strong> I look at this from three angles: how easily a business can obtain finance, how well it is operating, and whether it is growing and keeping its customers.</p>
-    <p>I am not treating the overall score as the complete answer. The aim is also to understand <em>why</em> a business scores well or poorly, and what type of support may actually be useful.</p>
+    <h2>1) What we are trying to understand</h2>
+    <p>The main question behind this study is simple: <strong>what makes one MSME healthier than another?</strong> We look at this from three angles: how easily a business can obtain finance, how well it is operating, and whether it is growing and keeping its customers.</p>
+    <p>We are not treating the overall score as the complete answer. The aim is also to understand <em>why</em> a business scores well or poorly, and what type of support may actually be useful.</p>
     <div class="callout">The analysis therefore moves from measurement, to comparison, to business profiles, and finally to possible policy responses.</div>
 
     <h2>2) Data used for the analysis</h2>
@@ -38,19 +38,19 @@
       <li><strong>Business characteristics:</strong> industry, MSME category, and Indian region.</li>
     </ul>
 
-    <h2>3) How I prepared the data</h2>
-    <p>Before calculating any score, I made sure that the responses were in a consistent form:</p>
+    <h2>3) How the data is prepared</h2>
+    <p>Before calculating any score, we made sure that the responses were in a consistent form:</p>
     <ol>
-      <li>I shortened the long survey questions into readable variable names.</li>
-      <li>I converted the rating answers into numbers.</li>
-      <li>I removed the completely blank response.</li>
-      <li>For a small number of remaining gaps, I used the median for ratings and the most common category for group variables.</li>
-      <li>I checked that the values stayed within the original survey scales: 1–5, except for recommendation, which uses 0–10.</li>
-      <li>I reset the row numbers so that the later clustering and modelling steps used the same observations.</li>
+      <li>We shortened the long survey questions into readable variable names.</li>
+      <li>We converted the rating answers into numbers.</li>
+      <li>We removed the completely blank response.</li>
+      <li>For a small number of remaining gaps, we used the median for ratings and the most common category for group variables.</li>
+      <li>We checked that the values stayed within the original survey scales: 1–5, except for recommendation, which uses 0–10.</li>
+      <li>We reset the row numbers so that the later clustering and modelling steps used the same observations.</li>
     </ol>
 
     <h2>4) Finance-access score</h2>
-    <p>I separated finance access into two parts because a bank loan and invoice financing are not the same kind of support.</p>
+    <p>We separated finance access into two parts because a bank loan and invoice financing are not the same kind of support.</p>
     <p><strong>Traditional finance</strong> covers access to banks and SIDBI, together with the time taken for loan disbursal. <strong>Alternative finance</strong> covers TReDS, factoring, and awareness of supply-chain-finance programmes.</p>
     <div class="callout">
       Traditional Finance Score = average of the formal-credit indicators<br>
@@ -66,7 +66,7 @@
       <li>Is revenue growing as expected?</li>
       <li>Are customers satisfied, willing to recommend the business, and likely to return?</li>
     </ul>
-    <p>Because the questions use different scales, I first convert them to a common 0–1 scale. The notebook then calculates an average performance-based health score. For discussion, I would also show the operational, growth, and customer parts separately so that one strong area does not hide a weak one.</p>
+    <p>Because the questions use different scales, we first convert them to a common 0–1 scale. The notebook then calculates an average performance-based health score. For discussion, we would also show the operational, growth, and customer parts separately so that one strong area does not hide a weak one.</p>
 
     <h2>6) Overall MSME health score</h2>
     <p>The final score is intended to give a broad picture of each business. It combines:</p>
@@ -78,19 +78,19 @@
     <div class="callout">
       Overall Health Score = weighted financial health + weighted operational health + weighted growth health
     </div>
-    <p>The equal-weight version is easy to explain and acts as the baseline. I also use the SEM results to create a second, SEM-weighted version. Comparing the two helps show whether the final ranking changes substantially depending on how the indicators are weighted.</p>
+    <p>The equal-weight version is easy to explain and acts as the baseline. We also use the SEM results to create a second, SEM-weighted version. Comparing the two helps show whether the final ranking changes substantially depending on how the indicators are weighted.</p>
 
     <h2>7) Comparing different groups of MSMEs</h2>
-    <p>I will compare the finance, performance, and overall health scores across:</p>
+    <p>We will compare the finance, performance, and overall health scores across:</p>
     <ol>
       <li>Industry type</li>
       <li>MSME category</li>
       <li>Region of India</li>
     </ol>
-    <p>For each group, I would report the average score, the spread of scores, and the number of businesses in the group. The important point is not only to say which group has the highest average. I also want to identify whether a lower score comes mainly from finance access, delivery problems, or weak growth and customer outcomes.</p>
+    <p>For each group, we would report the average score, the spread of scores, and the number of businesses in the group. The important point is not only to say which group has the highest average. We also want to identify whether a lower score comes mainly from finance access, delivery problems, or weak growth and customer outcomes.</p>
 
     <h2>8) Business profiles instead of only rankings</h2>
-    <p>A ranking can tell us that one business is above another, but it does not explain the reason. To address this, I use K-means clustering on the finance and performance indicators. I compare solutions with between two and five clusters using the silhouette score; the current notebook uses three clusters as the working solution.</p>
+    <p>A ranking can tell us that one business is above another, but it does not explain the reason. To address this, we use K-means clustering on the finance and performance indicators. We compare solutions with between two and five clusters using the silhouette score; the current notebook uses three clusters as the working solution.</p>
     <p>The final names will be based on the actual averages within each cluster. For example, possible profiles could be:</p>
     <ul>
       <li><strong>Finance-constrained but operationally capable</strong></li>
@@ -135,13 +135,13 @@
       </tbody>
     </table>
 
-    <h2>10) Why I included SEM</h2>
+    <h2>10) Why SEM is included</h2>
     <p>SEM helps me check whether the survey questions behave like measures of broader ideas such as formal credit, supply-chain finance, and business health. It also estimates the relationship between the financing factors and health.</p>
-    <p>In the notebook, I compare a single-financing-factor model with a two-factor model. The two-factor model is more meaningful for this study because formal credit and invoice/supply-chain finance represent different routes to funding. I use fit statistics such as CFI, TLI, RMSEA, factor loadings, and R² to judge how well the model represents the data.</p>
-    <p>Since the survey is cross-sectional and the sample is small, I will describe these paths as relationships or associations, not as proof that finance causes better business performance.</p>
+    <p>In the notebook, we compare a single-financing-factor model with a two-factor model. The two-factor model is more meaningful for this study because formal credit and invoice/supply-chain finance represent different routes to funding. We use fit statistics such as CFI, TLI, RMSEA, factor loadings, and R² to judge how well the model represents the data.</p>
+    <p>Since the survey is cross-sectional and the sample is small, we will describe these paths as relationships or associations, not as proof that finance causes better business performance.</p>
 
-    <h2>11) How I would summarise the approach</h2>
-    <p>I started by cleaning the survey and putting all indicators on comparable scales. I then created separate measures for finance access and business performance, combined them into an overall health view, and used clustering to identify different types of MSMEs. Finally, I linked the main weaknesses to possible interventions and indicators that could be monitored over time.</p>
+    <h2>11) How we would summarise the approach</h2>
+    <p>We started by cleaning the survey and putting all indicators on comparable scales. We then created separate measures for finance access and business performance, combined them into an overall health view, and used clustering to identify different types of MSMEs. Finally, we linked the main weaknesses to possible interventions and indicators that could be monitored over time.</p>
     <p>The value of the approach is therefore not just a final ranking. It is a way of showing <em>where a business is struggling, what kind of business it resembles, and what support may be most relevant</em>.</p>
   </div>
 </body>
