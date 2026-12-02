@@ -132,10 +132,10 @@ The final health score integrates:
 with \(w_f + w_o + w_g = 1\).
 
 ### SEM-supported enhancement
-The notebook already estimates an **SEM-weighted health index** using standardized loadings from the Health latent factor and compares it with equal-weight index.  
-This provides an empirical validation layer:
+The notebook estimates an **exploratory SEM-weighted health index** using standardized loadings from the Health latent factor and compares it with the equal-weight index.
+This is a sensitivity comparison, not independent validation:
 - equal-weight index = transparent baseline
-- SEM-weighted index = statistically informed sensitivity version
+- SEM-weighted index = model-dependent sensitivity version; report it alongside, not instead of, the transparent baseline
 
 ---
 
@@ -194,7 +194,7 @@ This matrix converts analytical findings into a monitoring-oriented action plan.
 
 ## 10) Structural Equation Modeling (SEM): role in the framework
 
-SEM is used to validate both measurement and structural logic:
+SEM is used to examine the measurement and structural logic:
 
 1. **Measurement model**  
    Confirms whether observed indicators represent latent concepts (Credit, SCF, Health).
@@ -203,10 +203,10 @@ SEM is used to validate both measurement and structural logic:
    Estimates paths from financing factors to health.
 
 3. **Model quality checks**  
-   Fit indicators (CFI/TLI/RMSEA), standardized loadings, path significance, and explanatory power (R²).
+   The notebook treats survey ratings as ordinal, uses semopy's polychoric correlations and DWLS objective, and reports standardized loadings, paths, and exploratory fit summaries. This is not equivalent to lavaan's WLSMV estimator or its adjusted test statistics.
 
 ### Interpretation boundary
-SEM in this cross-sectional setup supports **associational explanation**, not strict causal proof.
+The complete-case SEM sample is small (about 56 respondents); sparse categories, especially for the 0-10 recommendation item, can make ordinal correlations and model fit unstable. Report category counts, complete-case N, convergence, and uncertainty. Treat findings as exploratory and associational, not as causal proof. For confirmatory ordinal SEM, use an estimator designed for ordered categorical indicators (for example, WLSMV in lavaan) with a larger sample.
 
 ---
 
@@ -243,4 +243,3 @@ The methodology delivers a complete MSME diagnostic architecture:
 - **Translate** each profile/problem into a concrete policy intervention with measurable monitoring indicators.
 
 This makes the analysis suitable not only for academic evaluation but also for practical policy design.
-
